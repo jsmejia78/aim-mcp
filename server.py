@@ -2,8 +2,10 @@ from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 from tavily import TavilyClient
 import os
+from typing import Any, Dict
 from dice_roller import DiceRoller
 from stock_info import StockInfo
+from pydantic import BaseModel, Field
 
 load_dotenv()
 
@@ -23,11 +25,10 @@ def roll_dice(notation: str, num_rolls: int = 1) -> str:
     return str(roller)
 
 @mcp.tool()
-def stock_info(ticker: str) -> str:
+def stock_info(ticker: str) -> Dict[str, Any]:
     """
     Get consolidated stock information about a stock TICKER
     """
-    print(ticker)
     return StockInfo(ticker).get_info()
 
 if __name__ == "__main__":

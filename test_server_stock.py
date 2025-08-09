@@ -1,5 +1,6 @@
 from fastmcp import Client
 from pprint import pprint
+import json
 
 async def main():
     # Connect via stdio to a local script
@@ -7,7 +8,7 @@ async def main():
         tools = await client.list_tools()
         print(f"Available tools: {tools}")
         result = await client.call_tool("stock_info", {"ticker": "AAPL"})
-        pprint(f"Result: {result}")
+        print(f"Result: {result}")
 
 if __name__ == "__main__":
     import asyncio
